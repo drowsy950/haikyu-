@@ -1,0 +1,192 @@
+/* ========================================= */
+/* 1. 全局設定與置頂導覽列 (Banner)             */
+/* ========================================= */
+body {
+    font-family: 'Arial', sans-serif; background-color: #f4f4f9; color: #333;
+    display: flex; justify-content: center; margin: 0; padding-top: 80px; overflow-x: hidden;
+}
+.top-banner {
+    position: fixed; top: 0; left: 0; width: 100%; height: 60px;
+    background-color: #2c3e50; color: white; display: flex;
+    justify-content: space-between; align-items: center;
+    padding: 0 30px; box-sizing: border-box; z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.top-banner .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; }
+.nav-links { display: flex; gap: 15px; }
+.nav-btn {
+    background: transparent; color: white; border: 2px solid white;
+    padding: 8px 16px; font-size: 1rem; font-weight: bold;
+    border-radius: 20px; cursor: pointer; transition: all 0.2s ease;
+}
+.nav-btn:hover { background: white; color: #2c3e50; }
+
+/* ========================================= */
+/* 2. 主容器與抽卡按鈕面板                      */
+/* ========================================= */
+.container { text-align: center; width: 100%; max-width: 1000px; padding: 20px; }
+.control-panel { margin-bottom: 20px; display: flex; justify-content: center; gap: 20px; }
+.gacha-btn {
+    background-color: #ff9800; color: white; border: none; padding: 12px 30px;
+    font-size: 1.2rem; font-weight: bold; border-radius: 8px; cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2); transition: 0.2s;
+}
+.gacha-btn:hover { background-color: #f57c00; transform: scale(1.05); }
+.btn-ten { background-color: #e53935; }
+.btn-ten:hover { background-color: #d32f2f; transform: scale(1.05); }
+
+#action-bar { margin-bottom: 15px; height: 45px; }
+.flip-all-btn {
+    background-color: #ffd700; color: #333; border: none; padding: 10px 25px;
+    font-size: 1.1rem; font-weight: bold; border-radius: 20px; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2); animation: pulse 1.5s infinite;
+}
+
+/* ========================================= */
+/* 3. 桌面上顯示卡片的區域                      */
+/* ========================================= */
+#display-area { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; min-height: 500px; }
+.placeholder-text { color: #888; font-size: 1.1rem; margin-top: 50px; }
+
+/* ========================================= */
+/* 4. 3D 卡片與原神風格等級邊框特效             */
+/* ========================================= */
+.card-container {
+    perspective: 1000px; width: 150px; height: 220px; cursor: pointer;
+    opacity: 0; animation: dealCard 0.4s ease-out forwards;
+}
+.card-container:hover .card-inner { box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+.card-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+}
+.card-container.flipped .card-inner { transform: rotateY(180deg); }
+.card-front, .card-back {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden; border-radius: 12px; box-sizing: border-box; 
+}
+.card-back { background-color: #222; display: flex; align-items: center; justify-content: center; }
+.card-back img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.card-front {
+    transform: rotateY(180deg); background: #fff; padding: 8px;
+    display: flex; flex-direction: column; align-items: center;
+}
+.card-front img { width: 100%; height: 120px; object-fit: cover; border-radius: 6px; margin-bottom: 5px; }
+.rarity-badge { font-size: 1.2rem; font-weight: 900; margin-bottom: 5px; }
+.card-name { font-size: 1rem; font-weight: bold; color: #333; }
+
+.card-ur .card-front, .card-ur .card-back { border: 4px solid #FFB13F; box-shadow: 0 0 15px rgba(255, 177, 63, 0.6); }
+.card-ur .rarity-badge { color: #FFB13F; }
+.card-ssr .card-front, .card-ssr .card-back { border: 4px solid #9C42F5; box-shadow: 0 0 12px rgba(156, 66, 245, 0.5); }
+.card-ssr .rarity-badge { color: #9C42F5; }
+.card-sr .card-front, .card-sr .card-back { border: 4px solid #42A5F5; }
+.card-sr .rarity-badge { color: #42A5F5; }
+.card-r .card-front, .card-r .card-back { border: 4px solid #66BB6A; }
+.card-r .rarity-badge { color: #66BB6A; }
+.card-n .card-front, .card-n .card-back { border: 4px solid #ADADAD; }
+.card-n .rarity-badge { color: #999999; }
+
+@keyframes dealCard { 0% { transform: translateY(-50px) scale(0.5); opacity: 0; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+/* ========================================= */
+/* 5. 彈出視窗共用設定 (Modal)                  */
+/* ========================================= */
+.modal {
+    display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+    width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.7);
+    align-items: center; justify-content: center; backdrop-filter: blur(3px);
+}
+.modal-content {
+    background-color: #fff; padding: 30px; border-radius: 12px; width: 80%;
+    max-width: 600px; max-height: 80vh; overflow-y: auto; position: relative;
+}
+.close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; color: #888; }
+.close-btn:hover { color: #333; }
+
+/* ========================================= */
+/* 6. 卡池、背包、查詢清單共用排版                */
+/* ========================================= */
+.pool-tier { margin-bottom: 25px; border-bottom: 2px solid #eee; padding-bottom: 15px; }
+.pool-tier h3 { margin-top: 0; margin-bottom: 15px; }
+.pool-tier ul, #search-result-list { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; }
+
+.pool-card-item { 
+    background: #f8f9fa; padding: 8px 12px; border-radius: 8px; 
+    display: flex; align-items: center; gap: 10px; border: 1px solid #e0e0e0;
+    transition: transform 0.2s, box-shadow 0.2s; width: calc(50% - 20px); box-sizing: border-box;
+    cursor: pointer; /* 讓列表有可以點擊的感覺 */
+}
+@media (max-width: 500px) { .pool-card-item { width: 100%; } }
+.pool-card-item:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+
+.pool-card-item > img { width: 45px; height: auto; border-radius: 4px; object-fit: contain; box-shadow: 0 2px 4px rgba(0,0,0,0.2); flex-shrink: 0;}
+.pool-card-info { display: flex; flex-direction: column; align-items: flex-start; flex: 1;}
+.pool-card-name { font-size: 0.95rem; font-weight: bold; color: #333; line-height: 1.2; margin-bottom: 4px; }
+.pool-card-chance { font-size: 0.85rem; color: #666; background: #ebebeb; padding: 2px 6px; border-radius: 4px; }
+
+.inventory-count-badge { color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.85rem; font-weight: bold; }
+.badge-ur  { background-color: #FFB13F; box-shadow: 0 2px 4px rgba(255, 177, 63, 0.4); }
+.badge-ssr { background-color: #9C42F5; box-shadow: 0 2px 4px rgba(156, 66, 245, 0.4); }
+.badge-sr  { background-color: #42A5F5; box-shadow: 0 2px 4px rgba(66, 165, 245, 0.4); }
+.badge-r   { background-color: #66BB6A; box-shadow: 0 2px 4px rgba(102, 187, 106, 0.4); }
+.badge-n   { background-color: #ADADAD; box-shadow: 0 2px 4px rgba(173, 173, 173, 0.4); }
+
+.card-stack-container { position: relative; width: 75px; height: 65px; margin-right: 5px; flex-shrink: 0; }
+.stacked-card { position: absolute; top: 0; left: 0; width: 45px; height: auto; border-radius: 4px; object-fit: contain; box-shadow: 1px 1px 3px rgba(0,0,0,0.3); transition: transform 0.2s ease; background-color: white; }
+.stacked-card.card-1 { z-index: 1; }
+.stacked-card.card-2 { transform: translate(12px, 2px); z-index: 2; }
+.stacked-card.card-3 { transform: translate(24px, 4px); z-index: 3; }
+.pool-card-item:hover .stacked-card.card-2 { transform: translate(16px, 1px); }
+.pool-card-item:hover .stacked-card.card-3 { transform: translate(32px, 2px); }
+
+
+/* ========================================= */
+/* 7. 卡牌圖鑑 (查詢系統) 專用樣式                */
+/* ========================================= */
+.search-modal-content { max-width: 800px; } /* 查詢面板稍微做寬一點 */
+.filter-section {
+    background: #f0f0f0; padding: 15px; border-radius: 8px; margin-bottom: 20px;
+    display: flex; flex-direction: column; gap: 10px;
+}
+.filter-input {
+    width: 100%; padding: 10px; font-size: 1rem; border: 1px solid #ccc;
+    border-radius: 6px; box-sizing: border-box; outline: none;
+}
+.filter-input:focus { border-color: #ff9800; box-shadow: 0 0 5px rgba(255,152,0,0.3); }
+.filter-dropdowns {
+    display: flex; flex-wrap: wrap; gap: 10px;
+}
+.filter-select {
+    padding: 8px; font-size: 0.9rem; border-radius: 6px; border: 1px solid #ccc;
+    flex: 1; min-width: 120px; outline: none;
+}
+
+
+/* ========================================= */
+/* 8. 卡牌詳情彈出視窗排版                      */
+/* ========================================= */
+.detail-modal-content {
+    background-color: #fff; border-radius: 12px; width: 90%; max-width: 700px;
+    position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.detail-container { display: flex; flex-direction: row; }
+@media (max-width: 600px) { .detail-container { flex-direction: column; } }
+.detail-img-box { flex: 1; display: flex; justify-content: center; align-items: center; padding: 20px; transition: background 0.3s ease; }
+.detail-img-box img { width: 100%; max-height: 400px; object-fit: contain; border-radius: 8px; }
+
+.bg-ur  { background: linear-gradient(135deg, #FFB13F 0%, #d4871c 100%); }
+.bg-ssr { background: linear-gradient(135deg, #9C42F5 0%, #6b21b5 100%); }
+.bg-sr  { background: linear-gradient(135deg, #42A5F5 0%, #1565C0 100%); }
+.bg-r   { background: linear-gradient(135deg, #66BB6A 0%, #2E7D32 100%); }
+.bg-n   { background: linear-gradient(135deg, #D6D6D6 0%, #ADADAD 100%); }
+
+.detail-info-box { flex: 1; padding: 30px; background-color: #fafafa; display: flex; flex-direction: column; justify-content: center; }
+.detail-info-box h2 { margin-top: 0; border-bottom: 2px solid #ccc; padding-bottom: 10px; color: #2c3e50; }
+.detail-info-box p { margin: 10px 0; font-size: 1.1rem; border-bottom: 1px dashed #eee; padding-bottom: 5px; }
+.detail-info-box strong { color: #555; display: inline-block; width: 90px; }
+
+.clear-btn { background-color: #e74c3c; color: white; border: none; padding: 8px 16px; font-size: 0.9rem; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.2s, transform 0.1s; box-shadow: 0 2px 4px rgba(231, 76, 60, 0.3); }
+.clear-btn:hover { background-color: #c0392b; }
+.clear-btn:active { transform: scale(0.95); }

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>排球少年！！抽卡模擬器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top-banner">
+        <div class="logo">排球少年！！抽卡模擬器</div>
+        <nav class="nav-links">
+            <button class="nav-btn" onclick="openSearchModal()">卡牌圖鑑</button>
+            <button class="nav-btn" onclick="showPool()">卡池一覽</button>
+            <button class="nav-btn" onclick="showInventory()">卡牌背包</button>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="control-panel">
+            <button class="gacha-btn" onclick="drawOne()">單抽 1 次</button>
+            <button class="gacha-btn btn-ten" onclick="drawTen()">十連抽！</button>
+        </div>
+
+        <div id="action-bar" style="display: none;">
+            <button class="flip-all-btn" onclick="flipAll()">全部翻開</button>
+        </div>
+        
+        <div id="display-area">
+            <p class="placeholder-text">點擊上方按鈕開始抽卡！</p>
+        </div>
+    </div>
+
+    <div id="pool-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePool()">&times;</span>
+            <div id="pool-list"></div>
+        </div>
+    </div>
+
+    <div id="inventory-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeInventory()">&times;</span>
+            <div id="inventory-list"></div>
+        </div>
+    </div>
+
+    <div id="search-modal" class="modal">
+        <div class="modal-content search-modal-content">
+            <span class="close-btn" onclick="closeSearchModal()">&times;</span>
+            <h2>🔍 卡牌圖鑑檢索系統</h2>
+            
+            <div class="filter-section">
+                <input type="text" id="filter-keyword" class="filter-input" placeholder="輸入關鍵字 (名稱、編號)..." oninput="filterCards()">
+                
+                <div class="filter-dropdowns">
+                    <select id="filter-rarity" class="filter-select" onchange="filterCards()">
+                        <option value="ALL">所有稀有度</option>
+                        <option value="UR">UR</option>
+                        <option value="SSR">SSR</option>
+                        <option value="SR">SR</option>
+                        <option value="R">R</option>
+                        <option value="N">N</option>
+                    </select>
+
+                    <select id="filter-type" class="filter-select" onchange="filterCards()">
+                        <option value="ALL">所有類型</option>
+                        <option value="character">Character</option>
+                        <option value="event">Event</option>
+                    </select>
+
+                    <select id="filter-school" class="filter-select" onchange="filterCards()">
+                        <option value="ALL">所有學校</option>
+                        <option value="烏野">烏野</option>
+                        <option value="音駒">音駒</option>
+                        <option value="青葉城西">青葉城西</option>
+                        <option value="梟谷">梟谷</option>
+                        <option value="白鳥沢">白鳥沢</option>
+                        <option value="伊達工業">伊達工業</option>
+                        <option value="条善寺">条善寺/條善寺</option>
+                        <option value="和久谷南">和久谷南</option>
+                        <option value="稲荷崎">稲荷崎</option>
+                        <option value="戸美">戸美</option>
+                        <option value="扇南">扇南</option>
+                    </select>
+
+                    <select id="filter-grade" class="filter-select" onchange="filterCards()">
+                        <option value="ALL">所有年級</option>
+                        <option value="1年">1年級</option>
+                        <option value="2年">2年級</option>
+                        <option value="3年">3年級</option>
+                    </select>
+
+                    <select id="filter-position" class="filter-select" onchange="filterCards()">
+                        <option value="ALL">所有位置</option>
+                        <option value="WS">WS (主攻手)</option>
+                        <option value="MB">MB (快攻手)</option>
+                        <option value="S">S (舉球員)</option>
+                        <option value="Li">Li (自由球員)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="margin: 10px 0; color: #666; font-size: 0.9rem;">
+                共找到 <span id="search-count" style="font-weight:bold; color:#ff9800;">0</span> 張卡片
+            </div>
+
+            <div id="search-result-list"></div>
+        </div>
+    </div>
+
+    <div id="detail-modal" class="modal">
+        <div class="detail-modal-content">
+            <span class="close-btn" onclick="closeDetail()">&times;</span>
+            <div class="detail-container">
+                <div id="detail-img-box" class="detail-img-box">
+                    <img id="detail-img" src="" alt="卡片大圖">
+                </div>
+                <div class="detail-info-box">
+                    <h2>卡片詳情</h2>
+                    <p><strong>卡片名稱：</strong> <span id="detail-name"></span></p>
+                    <p><strong>卡片編號：</strong> <span id="detail-id"></span></p>
+                    <p><strong>類型：</strong> <span id="detail-type"></span></p>
+                    <p><strong>稀有度：</strong> <span id="detail-rarity"></span></p>
+                    <p><strong>學校：</strong> <span id="detail-school"></span></p>
+                    <p><strong>場上位置：</strong> <span id="detail-position"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
